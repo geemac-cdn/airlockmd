@@ -1,0 +1,6 @@
+# The program and the guide are built files: keep line endings as they are,
+# do not show their diffs, and leave them out of GitHub's language statistics.
+docs/app/index.html    -text -diff linguist-generated
+docs/guide/index.html  -text -diff linguist-generated
+*.png binary
+*.jpg binary
