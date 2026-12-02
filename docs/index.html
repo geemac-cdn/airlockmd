@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AirlockMD: a private Markdown editor in one HTML file</title>
+<meta name="description" content="A private Markdown editor in a single HTML file. No installer, no account, no network. Live preview, diagrams, math, export to HTML and PDF.">
+<link rel="icon" href="assets/airlockmd-icon.png" type="image/png">
+<link rel="canonical" href="https://geemac-cdn.github.io/airlockmd/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AirlockMD: a private Markdown editor in one HTML file">
+<meta property="og:description" content="No installer, no account, no network. Live preview, diagrams, math, export to HTML and PDF.">
+<meta property="og:url" content="https://geemac-cdn.github.io/airlockmd/">
+<meta property="og:image" content="https://geemac-cdn.github.io/airlockmd/assets/airlockmd-banner.jpg">
+<meta property="og:image:width" content="1240">
+<meta property="og:image:height" content="594">
+<meta property="og:image:alt" content="AirlockMD: Markdown, sealed from the network.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    color-scheme: light dark;
+    --night: #0E171A;
+    --night-soft: #1B272C;
+    --glow: #11D6BA;
+    --brand-light: #0F7A73;
+    --brand-dark: #11D6BA;
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --on-brand: light-dark(#FFFFFF, #0E1518);
+    --ink: light-dark(#1B2126, #E6ECEE);
+    --muted: light-dark(#5B6673, #AEB9BD);
+    --paper: light-dark(#FFFFFF, #121B1F);
+    --panel: light-dark(#F3F5F7, #1B272C);
+    --line: light-dark(#DCE1E6, #2C3B41);
+    --tint: light-dark(#E0F1EF, #16302D);
+    --brand-strong: light-dark(#0C6660, #11D6BA);
+  }
+  * { box-sizing: border-box; }
+  html { accent-color: var(--brand); }
+  body {
+    margin: 0;
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  a { color: var(--brand); }
+  a:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero: always dark, to match the logo artwork. */
+  .hero {
+    color-scheme: dark;
+    background: var(--night);
+    color: #E6ECEE;
+    padding: 40px 0 56px;
+    text-align: center;
+  }
+  .hero h1 { margin: 0; }
+  .hero h1 img {
+    display: block; width: min(100%, 720px); height: auto; margin: 0 auto;
+    mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 70%, transparent 100%);
+  }
+  .hero p.lead { font-size: 1.3rem; max-width: 34em; margin: 16px auto 28px; color: #C9D3D6; }
+  .hero p.lead strong { color: #FFFFFF; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 10px;
+    font-weight: 600; text-decoration: none; border: 2px solid var(--glow);
+  }
+  .btn.primary { background: var(--glow); color: var(--night); }
+  .btn.secondary { color: var(--glow); }
+  .btn:hover { filter: brightness(1.1); }
+  .hero .btn:focus-visible { outline-color: #FFFFFF; }
+  .hero .meta { margin-top: 18px; font-size: .9rem; color: #AEB9BD; }
+
+  .shot { margin: -28px auto 0; position: relative; }
+  .shot img {
+    display: block; width: 100%; height: auto; border-radius: 12px;
+    border: 1px solid var(--line); box-shadow: 0 12px 40px rgb(0 0 0 / .25);
+  }
+
+  section { padding: 56px 0 8px; }
+  h2 { font-size: 1.6rem; margin: 0 0 20px; letter-spacing: -.01em; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .promise { background: var(--tint); border-color: transparent; }
+  .promise h3 { color: var(--brand-strong); }
+
+  .steps { padding-left: 1.2em; }
+  .steps li { margin: 6px 0; }
+  table { border-collapse: collapse; width: 100%; margin-top: 12px; font-size: .95rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+
+  footer { margin-top: 56px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn { transition: filter .15s; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1><img src="assets/airlockmd-banner.jpg" width="1240" height="594" alt="AirlockMD: Markdown, sealed from the network."></h1>
+    <p class="lead"><strong>A private Markdown editor in a single HTML file.</strong>
+      No installer, no account, no network. Open it and start writing.</p>
+    <div class="actions">
+      <a class="btn primary" href="app/">Open AirlockMD</a>
+      <a class="btn secondary" href="guide/">Read the User Guide</a>
+      <a class="btn secondary" href="https://github.com/geemac-cdn/airlockmd/releases/latest">Download</a>
+    </div>
+    <p class="meta">Version 1.0.0 · Free (MIT licence) · Chrome, Edge, Firefox, Safari</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap shot">
+    <img src="assets/screenshot-diagram-math.png" width="2560" height="1520"
+         alt="AirlockMD with Markdown on the left and the live preview on the right, showing a task list, a flowchart and a formula.">
+  </div>
+
+  <section aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">A full writing tool in one file</h2>
+      <div class="grid">
+        <div class="card"><h3>Live preview</h3><p>The finished page beside your text, scrolling with it. The editor colours headings, links and code as you type.</p></div>
+        <div class="card"><h3>Formatting buttons</h3><p>Fourteen buttons and smart lists, so you don't need to remember the symbols.</p></div>
+        <div class="card"><h3>Pictures inside the file</h3><p>PNG, JPEG, GIF or WebP stored in the Markdown itself, so there's no second file to lose.</p></div>
+        <div class="card"><h3>Diagrams and math</h3><p>Mermaid flowcharts, sequence diagrams and charts. LaTeX formulas drawn by the browser.</p></div>
+        <div class="card"><h3>Rich Markdown</h3><p>Tables, task lists, footnotes, a table of contents, alerts and coloured code in 17 languages.</p></div>
+        <div class="card"><h3>Export and print</h3><p>One self-contained web page with no scripts, or a clean PDF from the print window.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <div class="wrap">
+      <h2 id="privacy">Private by design</h2>
+      <div class="grid">
+        <div class="card promise"><h3>No network</h3><p>A security rule built into the file tells the browser to block every connection.</p></div>
+        <div class="card promise"><h3>No storage</h3><p>Your document lives in memory only. Nothing is written to the browser's storage.</p></div>
+        <div class="card promise"><h3>No surprises</h3><p>Web code inside a document is shown as text, never run. Pictures from the web are blocked.</p></div>
+        <div class="card promise"><h3>Links ask first</h3><p>A link opens only after you've seen its full address and chosen to open it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="use">
+    <div class="wrap">
+      <h2 id="use">Use it your way</h2>
+      <ol class="steps">
+        <li><strong>In your browser:</strong> <a href="app/">open AirlockMD here</a>. The page runs entirely on your machine once it has loaded.</li>
+        <li><strong>Offline:</strong> <a href="https://github.com/geemac-cdn/airlockmd/releases/latest">download the zip</a>, unzip it anywhere, and double-click <code>airlockmd-core-1.0.0.html</code>. To upgrade, replace the file. To uninstall, delete it.</li>
+      </ol>
+      <table>
+        <thead><tr><th scope="col">Browser</th><th scope="col">Status</th><th scope="col">Saving</th></tr></thead>
+        <tbody>
+          <tr><td>Chrome, Edge</td><td>Supported</td><td>The normal "Save as" window opens</td></tr>
+          <tr><td>Firefox, Safari</td><td>Works</td><td>Save and Export arrive as downloads</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="built">
+    <div class="wrap">
+      <h2 id="built">How it was built</h2>
+      <p>AirlockMD was specified as a written design document and built by CADSS, an AI-assisted
+        development system: coding agents write the code, an agent from a different vendor audits
+        every change, and automated gates decide what gets merged. Version 1.0.0 passed 3,817 tests in
+        Chromium, Firefox and WebKit, with zero accessibility violations.
+        <a href="https://github.com/geemac-cdn/airlockmd/blob/main/notes/how-it-was-built.md">Read the full story</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Greg McLaughlin · <a href="https://github.com/geemac-cdn/airlockmd/blob/main/LICENSE">MIT licence</a> · <a href="airlockmd-core.sbom.json">Component list (SBOM)</a></span>
+    <span><a href="https://github.com/geemac-cdn/airlockmd">AirlockMD on GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

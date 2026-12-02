@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in AirlockMD does not work as the User Guide says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please do not paste private documents:
+        a few lines that show the problem are enough.
+  - type: input
+    id: version
+    attributes:
+      label: AirlockMD version
+      description: Shown at the right of the status bar, for example "AirlockMD 1.0.0".
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options: [Chrome, Edge, Firefox, Safari, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How did you open AirlockMD?
+      options: [The downloaded file, The live copy on GitHub Pages, My own web server]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: The steps, and if possible a short piece of Markdown that shows the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true

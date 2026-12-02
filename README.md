@@ -1,0 +1,92 @@
+<p align="center">
+  <img src="docs/assets/airlockmd-banner.jpg" alt="AirlockMD: Markdown, sealed from the network." width="720">
+</p>
+
+# AirlockMD
+
+**A private Markdown editor in a single HTML file.** No installer, no account,
+no network. Open the file in your browser and start writing.
+
+[![Latest release](https://img.shields.io/github/v/release/geemac-cdn/airlockmd?label=release&color=0F7A73)](../../releases/latest)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-0F7A73)](LICENSE)
+[![No network access](https://img.shields.io/badge/network-none-0F7A73)](#private-by-design)
+
+**[Try it in your browser](https://geemac-cdn.github.io/airlockmd/app/)** ·
+**[Download the latest release](../../releases/latest)** ·
+**[Read the User Guide](https://geemac-cdn.github.io/airlockmd/guide/)** ·
+**[Project page](https://geemac-cdn.github.io/airlockmd/)**
+
+![AirlockMD with Markdown on the left and the live preview on the right, showing a task list, a flowchart and a formula](docs/assets/screenshot-diagram-math.png)
+
+## What you get
+
+- **Live preview** that scrolls with the editor, plus a coloured editor while you type
+- **Fourteen formatting buttons** and smart lists, so you don't need to remember the symbols
+- **Tables, task lists, footnotes, a table of contents, alerts**, definition lists and emoji codes
+- **Pictures inside the file:** PNG, JPEG, GIF or WebP are stored in the Markdown itself, so there's no second file to lose
+- **Mermaid diagrams** and **LaTeX math**
+- **Coloured code** in 17 languages
+- **Export** to one self-contained web page with no scripts, or **print to PDF**
+
+## Private by design
+
+AirlockMD keeps four promises, and automated tests check each one on every release:
+
+- **No network.** The program never contacts another computer by itself. A security
+  rule built into the file tells the browser to block any attempt.
+- **No storage.** Your document is held in memory only. Nothing is written to the
+  browser's storage. *Save before you close the tab.*
+- **No surprises from a document.** Web code inside a Markdown file is shown as plain
+  text, never run. Pictures from web addresses are blocked.
+- **Links ask first.** A link opens only after you've seen the full address and chosen
+  to open it.
+
+## Use it
+
+1. Download `AirlockMD-<version>.zip` from [Releases](../../releases/latest) and unzip it anywhere.
+2. Double-click `airlockmd-core-<version>.html`.
+
+There's nothing to install. To upgrade, replace the file. To uninstall, delete it.
+The live copy at the link above is the same file, served by GitHub Pages.
+
+| Browser | Status | Saving |
+|---|---|---|
+| Chrome, Edge | Supported | The normal "Save as" window opens |
+| Firefox, Safari | Works | Save and Export arrive as downloads |
+
+Each release lists a SHA-256 checksum for the zip, and the zip has `SHA256SUMS.txt`
+for every file inside it, so you can check that your copy is the original.
+
+## What's in this repository
+
+| Path | What it is |
+|---|---|
+| [`docs/app/`](docs/app/) | The current program (served by GitHub Pages) |
+| [`docs/guide/`](docs/guide/) | The current User Guide |
+| [`docs/airlockmd-core.sbom.json`](docs/airlockmd-core.sbom.json) | Every component inside the program, with versions and licences (CycloneDX) |
+| [`notes/`](notes/) | How AirlockMD was built, and notes for each release |
+| [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
+
+Every version is tagged (`v1.0.0`, …). Its downloads are on the
+[Releases](../../releases) page.
+
+## How it was built
+
+AirlockMD was specified as a written design document and then built by **CADSS**,
+my AI-assisted development system. Coding agents write the code, an agent from a
+different vendor audits every change, and automated gates decide what gets merged.
+Release 1.0.0 passed 3,817 automated tests across Chromium, Firefox and WebKit, and
+every statement in its User Guide was checked against the released program.
+
+The full story is in **[notes/how-it-was-built.md](notes/how-it-was-built.md)**.
+
+## Feedback
+
+Found a bug? [Open an issue](../../issues/new/choose). I use AirlockMD every day and
+fix what I find.
+
+## Licence
+
+MIT, © 2026 Greg McLaughlin; see [LICENSE](LICENSE). The open-source components
+inside AirlockMD keep their own licences; see
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
