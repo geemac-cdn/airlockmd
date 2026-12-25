@@ -4,6 +4,51 @@ All notable changes to AirlockMD. Versions follow [Semantic Versioning](https://
 a change in the first number can change how existing documents look or behave, the second
 adds features, and the third fixes problems.
 
+## [1.2.0] - 2026-12-25
+
+AirlockMD now follows the light or dark setting of your computer.
+
+### Added
+- **Dark appearance.** AirlockMD follows the system setting, also while it is open. There is no switch and nothing is stored.
+- **Contrast themes.** With a Windows contrast theme, text, focus, check boxes, code and highlights stay readable in the colours of the theme.
+- The divider between the panes shows an outline when you reach it with the keyboard.
+
+### Changed
+- The status bar says "Works offline" instead of "Offline — no network access", and the splash picture has a new line of text. AirlockMD still makes no network connection. The old words could be read as a statement about the browser as well.
+- The status bar says "1 line" for one line.
+
+### Unchanged
+- The Markdown engine, and every component inside. Exported pages, saved files and prints are the same in every appearance.
+
+## [1.1.0] - 2026-12-23
+
+Not released on its own; everything here is part of 1.2.0.
+
+Files and keys now work the way they do in an ordinary desktop program.
+
+### Added
+- **Save writes back to the file you opened** or last saved, without a "Save as" window, in Chrome and Edge. The browser may ask for your permission the first time.
+- **Save as** button, for a new name or folder.
+- Keys: Ctrl+S (Save), Ctrl+Shift+S (Save as), Ctrl+O (Open) and Ctrl+P (Print); Cmd on a Mac.
+- Your browser asks before you close or reload a tab with unsaved changes.
+- The browser tab shows the document's name.
+- A clear message, instead of a blank page, when a browser is too old or has JavaScript turned off.
+- A small, documented set of connections that lets a desktop package show AirlockMD in its own window. In a browser it changes nothing.
+
+### Changed
+- Save replaces the file without checking whether another program changed it since you opened it. Use Save as to keep the original.
+- After you rename a document, the next Save asks where to save.
+- If a file can't be written, a message says so and the next Save asks where to save.
+
+### Unchanged
+- The Markdown engine, the privacy promises and every component inside. Documents look the same as in 1.0.0.
+- Firefox and Safari still save by download.
+
+### Known limitations
+- With the new button, Full screen moves to a second row in windows narrower than about 1,120 pixels.
+- Typing slows down in documents with very large embedded pictures (several megabytes), most of all in Safari.
+- The pane divider shows no focus outline when reached with the keyboard (repaired in 1.2.0).
+
 ## [1.0.0] - 2026-11-26
 
 First public release.
@@ -38,4 +83,5 @@ First public release.
 - The pane divider and the editor show no focus outline when reached with the keyboard: the divider turns pale green, and the editor shows its cursor.
 - Because nothing is stored, closing the tab loses unsaved work. Watch the indicator in the status bar.
 
+[1.1.0]: ../../releases/tag/v1.1.0
 [1.0.0]: ../../releases/tag/v1.0.0

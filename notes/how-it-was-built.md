@@ -87,8 +87,40 @@ before the guide shipped.
 - **Gates, not opinions, decide what merges.** Tests, coverage, accessibility, licences
   and reproducibility all run automatically. A human signs off at the end.
 
-## What's next
+## Version 1.1.0
 
-CADSS 6.6 is in progress. It aims to make the same process faster and easier to run.
-Future AirlockMD versions may be built with it, and their notes will go next to this
-one.
+AirlockMD 1.1.0 was built on 22 and 23 December 2026 with **CADSS 6.6**, the next version
+of the system. The specification grew from 193 to 208 clauses. Fifteen were new, and four
+older ones were reopened, because saving back to a file needed a rule that 1.0.0 had
+forbidden. Three automated checks of the specification found eleven blocking gaps before
+any code was written. Eight runbooks followed.
+
+| Check | Result |
+|---|---|
+| Automated tests | 4,510 passed across Chromium, Firefox and WebKit |
+| Accessibility (axe) | 0 violations in all three engines |
+| Reproducible build | Two clean builds produce identical files |
+| Engine | Unchanged from 1.0.0, apart from its version number |
+
+Version 1.1.0 was not published on its own; its changes are part of 1.2.0.
+
+Automated tests can't operate a browser's real Open and Save windows, so I tested those by
+hand in a real browser before release.
+
+## Version 1.2.0
+
+AirlockMD 1.2.0 was built on 24 and 25 December 2026, also with CADSS 6.6. The specification
+grew to 219 clauses: eleven new ones for the dark appearance and contrast themes, and one
+reopened for the new wording in the status bar. The automated check of the specification found
+one blocking gap before any code was written. Seven runbooks followed.
+
+| Check | Result |
+|---|---|
+| Automated tests | 4,720 passed across Chromium, Firefox and WebKit |
+| Accessibility (axe) | 0 violations in all three engines, in light and in dark |
+| Reproducible build | Two clean builds produce identical files |
+| Engine | Unchanged from 1.0.0, apart from its version number |
+
+The most stubborn problem was not in the program. One test measures how fast typing is, and it
+failed whenever two parts of the build ran their tests at the same time. With one at a time it
+passes with room to spare.

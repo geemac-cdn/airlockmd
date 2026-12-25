@@ -1,8 +1,8 @@
-AirlockMD 1.0.0 - THIRD-PARTY NOTICES
+AirlockMD 1.2.0 - THIRD-PARTY NOTICES
 ======================================
 
 AirlockMD contains code from the open-source packages listed below. They are
-compiled into the single file airlockmd-core-1.0.0.html (the Rust crates as the
+compiled into the single file airlockmd-core-1.2.0.html (the Rust crates as the
 WebAssembly engine, the npm packages as the user interface and diagram library).
 Each package remains under its own licence, reproduced in full in Part 2.
 Where a package offers a choice of licences, the licence AirlockMD uses is shown

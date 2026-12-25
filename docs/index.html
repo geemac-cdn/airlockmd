@@ -7,17 +7,17 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>AirlockMD: a private Markdown editor in one HTML file</title>
-<meta name="description" content="A private Markdown editor in a single HTML file. No installer, no account, no network. Live preview, diagrams, math, export to HTML and PDF.">
+<meta name="description" content="A private Markdown editor in a single HTML file. No installer, no account, works offline. Live preview, diagrams, math, export to HTML and PDF.">
 <link rel="icon" href="assets/airlockmd-icon.png" type="image/png">
 <link rel="canonical" href="https://geemac-cdn.github.io/airlockmd/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AirlockMD: a private Markdown editor in one HTML file">
-<meta property="og:description" content="No installer, no account, no network. Live preview, diagrams, math, export to HTML and PDF.">
+<meta property="og:description" content="No installer, no account, works offline. Live preview, diagrams, math, export to HTML and PDF.">
 <meta property="og:url" content="https://geemac-cdn.github.io/airlockmd/">
 <meta property="og:image" content="https://geemac-cdn.github.io/airlockmd/assets/airlockmd-banner.jpg">
 <meta property="og:image:width" content="1240">
 <meta property="og:image:height" content="594">
-<meta property="og:image:alt" content="AirlockMD: Markdown, sealed from the network.">
+<meta property="og:image:alt" content="AirlockMD: Private Markdown, on your own computer.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
@@ -108,21 +108,21 @@
 
 <header class="hero">
   <div class="wrap">
-    <h1><img src="assets/airlockmd-banner.jpg" width="1240" height="594" alt="AirlockMD: Markdown, sealed from the network."></h1>
+    <h1><img src="assets/airlockmd-banner.jpg" width="1240" height="594" alt="AirlockMD: Private Markdown, on your own computer."></h1>
     <p class="lead"><strong>A private Markdown editor in a single HTML file.</strong>
-      No installer, no account, no network. Open it and start writing.</p>
+      No installer and no account, and it works offline. Open it and start writing.</p>
     <div class="actions">
       <a class="btn primary" href="app/">Open AirlockMD</a>
       <a class="btn secondary" href="guide/">Read the User Guide</a>
       <a class="btn secondary" href="https://github.com/geemac-cdn/airlockmd/releases/latest">Download</a>
     </div>
-    <p class="meta">Version 1.0.0 · Free (MIT licence) · Chrome, Edge, Firefox, Safari</p>
+    <p class="meta">Version 1.2.0 · Free (MIT licence) · Chrome, Edge, Firefox, Safari</p>
   </div>
 </header>
 
 <main>
   <div class="wrap shot">
-    <img src="assets/screenshot-diagram-math.png" width="2560" height="1520"
+    <img src="assets/screenshot-diagram-math.png" width="2640" height="1520"
          alt="AirlockMD with Markdown on the left and the live preview on the right, showing a task list, a flowchart and a formula.">
   </div>
 
@@ -144,7 +144,7 @@
     <div class="wrap">
       <h2 id="privacy">Private by design</h2>
       <div class="grid">
-        <div class="card promise"><h3>No network</h3><p>A security rule built into the file tells the browser to block every connection.</p></div>
+        <div class="card promise"><h3>No network</h3><p>AirlockMD contacts no other computer by itself. A security rule built into the file tells the browser to block any attempt.</p></div>
         <div class="card promise"><h3>No storage</h3><p>Your document lives in memory only. Nothing is written to the browser's storage.</p></div>
         <div class="card promise"><h3>No surprises</h3><p>Web code inside a document is shown as text, never run. Pictures from the web are blocked.</p></div>
         <div class="card promise"><h3>Links ask first</h3><p>A link opens only after you've seen its full address and chosen to open it.</p></div>
@@ -157,13 +157,13 @@
       <h2 id="use">Use it your way</h2>
       <ol class="steps">
         <li><strong>In your browser:</strong> <a href="app/">open AirlockMD here</a>. The page runs entirely on your machine once it has loaded.</li>
-        <li><strong>Offline:</strong> <a href="https://github.com/geemac-cdn/airlockmd/releases/latest">download the zip</a>, unzip it anywhere, and double-click <code>airlockmd-core-1.0.0.html</code>. To upgrade, replace the file. To uninstall, delete it.</li>
+        <li><strong>Offline:</strong> <a href="https://github.com/geemac-cdn/airlockmd/releases/latest">download the zip</a>, unzip it anywhere, and double-click <code>airlockmd-core-1.2.0.html</code>. To upgrade, replace the file. To uninstall, delete it.</li>
       </ol>
       <table>
         <thead><tr><th scope="col">Browser</th><th scope="col">Status</th><th scope="col">Saving</th></tr></thead>
         <tbody>
-          <tr><td>Chrome, Edge</td><td>Supported</td><td>The normal "Save as" window opens</td></tr>
-          <tr><td>Firefox, Safari</td><td>Works</td><td>Save and Export arrive as downloads</td></tr>
+          <tr><td>Chrome, Edge</td><td>Supported</td><td>Save updates the file you opened; Save as asks where</td></tr>
+          <tr><td>Firefox, Safari</td><td>Works</td><td>Save, Save as and Export arrive as downloads</td></tr>
         </tbody>
       </table>
     </div>
@@ -174,7 +174,7 @@
       <h2 id="built">How it was built</h2>
       <p>AirlockMD was specified as a written design document and built by CADSS, an AI-assisted
         development system: coding agents write the code, an agent from a different vendor audits
-        every change, and automated gates decide what gets merged. Version 1.0.0 passed 3,817 tests in
+        every change, and automated gates decide what gets merged. Version 1.2.0 passed 4,720 tests in
         Chromium, Firefox and WebKit, with zero accessibility violations.
         <a href="https://github.com/geemac-cdn/airlockmd/blob/main/notes/how-it-was-built.md">Read the full story</a>.</p>
     </div>
