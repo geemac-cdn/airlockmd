@@ -7,9 +7,9 @@ The Windows installer puts AirlockMD on your computer as an ordinary program, wi
 | Installation | Yes, for your user only, without administrator rights | None |
 | Opens a `.md` file from Explorer | Yes: right-click, **Open with**, **AirlockMD** | No: use **Open** inside AirlockMD |
 | Save | Back to the file you opened | Chrome and Edge the same; Firefox and Safari as a download |
-| Systems | Windows 10 and 11, 64-bit | Any computer with a current browser |
+| Systems | Windows 11, 64-bit | Any computer with a current browser |
 
-Tested on Windows 11 and Windows Server 2025. It should also work on Windows 10, but I haven't tested that.
+It's for Windows 11. It passed 57 automated tests, and I tested it by hand on my own Windows 11 computer.
 
 ## Install
 
@@ -23,9 +23,9 @@ Tested on Windows 11 and Windows Server 2025. It should also work on Windows 10,
    The result must be the SHA-256 value on the release page (capital or small letters don't matter).
 3. Start the installer.
 
-**Windows may warn you.** The installer isn't digitally signed, because a certificate costs money every year and this is a free program. Windows may therefore show "Windows protected your PC". If the SHA-256 value is right, choose **More info**, then **Run anyway**. On some computers **Smart App Control**, or your company's rules, block unsigned programs completely. Please don't switch such protection off for AirlockMD; use the HTML file instead.
+**Windows warns you.** The installer isn't digitally signed, because a certificate costs money every year and this is a free program. So Windows shows "Windows protected your PC" (it did on my Windows 11). If the SHA-256 value is right, choose **More info**, then **Run anyway**. On some computers **Smart App Control**, or your company's rules, block unsigned programs completely. Please don't switch such protection off for AirlockMD; use the HTML file instead.
 
-AirlockMD uses Microsoft Edge WebView2 to show its window. Windows 11 has it, and so do nearly all Windows 10 computers. If it's missing, the installer gets it from Microsoft, which needs an internet connection. I haven't tested that case.
+AirlockMD uses Microsoft Edge WebView2 to show its window. It's part of Windows 11, so there's nothing else to install.
 
 AirlockMD is offered in "Open with" for `.md` and `.markdown` files. It doesn't change the program that opens them on a double-click.
 

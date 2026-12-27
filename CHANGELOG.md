@@ -10,6 +10,7 @@ AirlockMD now follows the light or dark setting of your computer.
 
 ### Added
 - **Windows installer** (added to this release on 2026-12-27). It contains the same 1.2.0 file, unchanged. See [AirlockMD for Windows](notes/windows.md).
+- **Linux packages**, a `.deb` and an AppImage (added to this release on 2026-12-27), with the same file. See [AirlockMD for Linux](notes/linux.md).
 - **Dark appearance.** AirlockMD follows the system setting, also while it is open. There is no switch and nothing is stored.
 - **Contrast themes.** With a Windows contrast theme, text, focus, check boxes, code and highlights stay readable in the colours of the theme.
 - The divider between the panes shows an outline when you reach it with the keyboard.
