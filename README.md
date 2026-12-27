@@ -6,6 +6,7 @@
 
 **A private Markdown editor in a single HTML file.** No installer and no
 account, and it works offline. Open the file in your browser and start writing.
+If you prefer an ordinary program on Windows, there's [an installer](notes/windows.md) too.
 
 [![Latest release](https://img.shields.io/github/v/release/geemac-cdn/airlockmd?label=release&color=0F7A73)](../../releases/latest)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-0F7A73)](LICENSE)
@@ -36,7 +37,8 @@ AirlockMD keeps four promises, and automated tests check each one on every relea
 
 - **No network.** The program never contacts another computer by itself. A security
   rule built into the file tells the browser to block any attempt. (The browser
-  around it may use the network for its own purposes, such as updates.)
+  around it may use the network for its own purposes, such as updates. For the
+  Windows program, see [its network notes](notes/windows.md#network).)
 - **No storage.** Your document is held in memory only. Nothing is written to the
   browser's storage. *Save before you close the tab;* if you forget, your browser asks.
 - **No surprises from a document.** Web code inside a Markdown file is shown as plain
@@ -57,7 +59,18 @@ The live copy at the link above is the same file, served by GitHub Pages.
 | Chrome, Edge | Supported | Save updates the file you opened; Save as asks where |
 | Firefox, Safari | Works | Save, Save as and Export arrive as downloads |
 
-Each release lists a SHA-256 checksum for the zip, and the zip has `SHA256SUMS.txt`
+### As a Windows program
+
+`AirlockMD_<version>_x64-setup.exe` from [Releases](../../releases/latest) installs the
+same file with its own window, a Start menu entry, and AirlockMD in "Open with" for
+`.md` files. It installs for your user only and needs no administrator password.
+The installer isn't digitally signed, so Windows may warn you before it starts.
+**Read [AirlockMD for Windows](notes/windows.md) first:** it says what to do about the
+warning, how to check the file, and what Windows itself does on the network.
+
+### Check your download
+
+Each release lists a SHA-256 checksum for its files, and the zip has `SHA256SUMS.txt`
 for every file inside it, so you can check that your copy is the original.
 
 ## What's in this repository
@@ -67,7 +80,7 @@ for every file inside it, so you can check that your copy is the original.
 | [`docs/app/`](docs/app/) | The current program (served by GitHub Pages) |
 | [`docs/guide/`](docs/guide/) | The current User Guide |
 | [`docs/airlockmd-core.sbom.json`](docs/airlockmd-core.sbom.json) | Every component inside the program, with versions and licences (CycloneDX) |
-| [`notes/`](notes/) | How AirlockMD was built, and notes for each release |
+| [`notes/`](notes/) | How AirlockMD was built, the Windows program, and notes for each release |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
 
 Every version is tagged (`v1.2.0`, `v1.0.0`). Its downloads are on the
