@@ -85,5 +85,5 @@ First public release.
 - The pane divider and the editor show no focus outline when reached with the keyboard: the divider turns pale green, and the editor shows its cursor.
 - Because nothing is stored, closing the tab loses unsaved work. Watch the indicator in the status bar.
 
-[1.1.0]: ../../releases/tag/v1.1.0
+[1.1.0]: ../../releases/tag/v1.2.0
 [1.0.0]: ../../releases/tag/v1.0.0

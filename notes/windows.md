@@ -27,7 +27,7 @@ It's for Windows 11. It passed 57 automated tests, and I tested it by hand on my
 
 AirlockMD uses Microsoft Edge WebView2 to show its window. It's part of Windows 11, so there's nothing else to install.
 
-AirlockMD is offered in "Open with" for `.md` and `.markdown` files. It doesn't change the program that opens them on a double-click.
+AirlockMD is offered in "Open with" for `.md` and `.markdown` files. It doesn't replace a program that you've already chosen for them. If none is set, Windows may open them with AirlockMD on a double-click. To change that, right-click such a file, choose **Open with**, then **Choose another app**, pick your program and select **Always**.
 
 ## Network
 
