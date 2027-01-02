@@ -62,12 +62,21 @@ The live copy at the link above is the same file, served by GitHub Pages.
 
 ### As a Windows program
 
-`AirlockMD_<version>_x64-setup.exe` from [Releases](../../releases/latest) installs the
-same file with its own window, a Start menu entry, and AirlockMD in "Open with" for
-`.md` files. It installs for your user only and needs no administrator password.
-The installer isn't digitally signed, so Windows warns you before it starts.
-**Read [AirlockMD for Windows](notes/windows.md) first:** it says what to do about the
-warning, how to check the file, and what Windows itself does on the network.
+winget, which is part of Windows 11, installs AirlockMD from a terminal:
+
+```powershell
+winget install --id GregMcLaughlin.AirlockMD --exact --source winget
+```
+
+You get the same file with its own window, a Start menu entry, and AirlockMD in
+"Open with" for `.md` files. It installs for your user only and needs no administrator
+password.
+
+You can also download `AirlockMD_<version>_x64-setup.exe` from
+[Releases](../../releases/latest). It isn't digitally signed, so Windows warns you before
+it starts the download. **Read [AirlockMD for Windows](notes/windows.md) first:** it says
+what to do about the warning, how to check the file, and what Windows itself does on the
+network.
 
 ### As a Linux program
 

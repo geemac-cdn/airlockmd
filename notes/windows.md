@@ -13,6 +13,20 @@ It's for Windows 11. It passed 57 automated tests, and I tested it by hand on my
 
 ## Install
 
+There are two ways, and both install the same program.
+
+### With winget (recommended)
+
+winget is part of Windows 11. In a terminal:
+
+```powershell
+winget install --id GregMcLaughlin.AirlockMD --exact --source winget
+```
+
+winget takes the installer from the release page, compares its SHA-256 value and starts it. On my Windows 11, no warning appeared this way.
+
+### With the download
+
 1. Download `AirlockMD_1.2.0_x64-setup.exe` from the [v1.2.0 release](../../../releases/tag/v1.2.0).
 2. Check that you have the original file, if you like. In PowerShell, in the folder of the download:
 
@@ -23,7 +37,7 @@ It's for Windows 11. It passed 57 automated tests, and I tested it by hand on my
    The result must be the SHA-256 value on the release page (capital or small letters don't matter).
 3. Start the installer.
 
-**Windows warns you.** The installer isn't digitally signed, because a certificate costs money every year and this is a free program. So Windows shows "Windows protected your PC" (it did on my Windows 11). If the SHA-256 value is right, choose **More info**, then **Run anyway**. On some computers **Smart App Control**, or your company's rules, block unsigned programs completely. Please don't switch such protection off for AirlockMD; use the HTML file instead.
+**Windows warns you about the download.** The installer isn't digitally signed, because a certificate costs money every year and this is a free program. So Windows shows "Windows protected your PC" (it did on my Windows 11). If the SHA-256 value is right, choose **More info**, then **Run anyway**. On some computers **Smart App Control**, or your company's rules, block unsigned programs completely. Please don't switch such protection off for AirlockMD; use the HTML file instead.
 
 AirlockMD uses Microsoft Edge WebView2 to show its window. It's part of Windows 11, so there's nothing else to install.
 
